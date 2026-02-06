@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <title>The Four Agreements</title>
+
+  <!-- iOS PWA Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="4 Agreements"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="theme-color" content="#7A8940"/>
+
+  <!-- PWA Manifest (inline data URI) -->
+  <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIlRoZSBGb3VyIEFncmVlbWVudHMiLAogICJzaG9ydF9uYW1lIjogIjQgQWdyZWVtZW50cyIsCiAgInN0YXJ0X3VybCI6ICIuLyIsCiAgImRpc3BsYXkiOiAic3RhbmRhbG9uZSIsCiAgImJhY2tncm91bmRfY29sb3IiOiAiIzhCOUE0QiIsCiAgInRoZW1lX2NvbG9yIjogIiM3QTg5NDAiLAogICJvcmllbnRhdGlvbiI6ICJwb3J0cmFpdCIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImRhdGE6aW1hZ2Uvc3ZnK3htbCw8c3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDUxMiA1MTInPjxyZWN0IHdpZHRoPSc1MTInIGhlaWdodD0nNTEyJyByeD0nOTAnIGZpbGw9JyM4QjlBNEInLz48Y2lyY2xlIGN4PScyNTYnIGN5PScyNTYnIHI9JzEwMCcgZmlsbD0ncmdiYSgxOTYsMTMyLDQwLDAuOSknIHN0cm9rZT0ncmdiYSgyNTUsMjIwLDE1MCwwLjUpJyBzdHJva2Utd2lkdGg9JzMnLz48bGluZSB4MT0nMCcgeTE9JzI1NicgeDI9JzUxMicgeTI9JzI1Nicgc3Ryb2tlPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMyknIHN0cm9rZS13aWR0aD0nMzInLz48bGluZSB4MT0nMjU2JyB5MT0nMCcgeDI9JzI1NicgeTI9JzUxMicgc3Ryb2tlPSdyZ2JhKDI1NSwyNTUsMjU1LDAuMyknIHN0cm9rZS13aWR0aD0nMzInLz48L3N2Zz4iLAogICAgICAic2l6ZXMiOiAiNTEyeDUxMiIsCiAgICAgICJ0eXBlIjogImltYWdlL3N2Zyt4bWwiCiAgICB9CiAgXQp9" />
+
+  <!-- App icon for iOS (inline SVG as data URI) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='90' fill='%238B9A4B'/><rect x='6' y='6' width='500' height='500' rx='84' fill='none' stroke='%23B8321A' stroke-width='10'/><circle cx='256' cy='256' r='80' fill='rgba(196,132,40,0.9)' stroke='rgba(255,220,150,0.5)' stroke-width='4'/><line x1='0' y1='256' x2='512' y2='256' stroke='rgba(255,255,255,0.25)' stroke-width='28'/><line x1='256' y1='0' x2='256' y2='512' stroke='rgba(255,255,255,0.25)' stroke-width='28'/></svg>"/>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+    html, body, #root { width: 100%; height: 100%; overflow: hidden; }
+    body { background: #7A8940; }
+
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&display=swap');
+
+    @keyframes breathe {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.7; }
+    }
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    .quadrant-btn {
+      cursor: pointer;
+      border: none;
+      outline: none;
+      position: absolute;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .quadrant-btn:active { transform: scale(0.97); }
+    .quadrant-btn.active { animation: gentlePulse 4s ease-in-out infinite; }
+
+    .reflection-overlay {
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    .tap-hint {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      font-style: italic;
+      opacity: 0.5;
+    }
+
+    /* Safe area padding for notched iPhones */
+    .safe-frame {
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+  <script>
+  "use strict";
+
+  const { useState, useEffect, useCallback, createElement: h } = React;
+
+  const AGREEMENTS = [
+    {
+      id: 1, title: "Be Impeccable\nwith Your Word", shortTitle: "Word", symbol: "◈",
+      reflections: [
+        "Your word is the brush that paints your reality. Choose each stroke with care and intention.",
+        "Speak only what you wish to plant in the garden of your life, for every word is a seed.",
+        "The tongue can build cathedrals or burn villages. Let yours be a tool of creation.",
+        "When you speak with integrity, you honor the divine force that flows through language.",
+        "Gossip is a poison you drink while hoping others feel its sting. Release it.",
+        "Let your words be bridges, not walls. Speak truth that connects rather than divides.",
+        "The impeccable word begins in silence — in the quiet space where you choose before you speak.",
+        "Use your voice to share love, to tell your truth, to lift what has fallen.",
+        "Every agreement you make with yourself begins with a word. Make it one worth keeping.",
+        "Your word is your wand. With it, you cast spells of beauty or spells of destruction. Choose wisely."
+      ]
+    },
+    {
+      id: 2, title: "Don't Take\nAnything Personally", shortTitle: "Freedom", symbol: "◇",
+      reflections: [
+        "What others say and do is a projection of their own dream, their own reality — not yours.",
+        "When you are immune to the opinions of others, you become free beyond measure.",
+        "Their anger, their joy, their judgment — these are mirrors of their inner world, not reflections of your worth.",
+        "Taking things personally makes you easy prey for those who would control you with a word.",
+        "The freedom not to take things personally is the freedom to be fully yourself.",
+        "You are never responsible for the actions of others; you are only responsible for you.",
+        "When someone's words wound you, ask: is this about me, or about the story they carry?",
+        "Personal importance is the maximum expression of selfishness. Let it dissolve like morning fog.",
+        "Nothing others do is because of you. This truth, once absorbed, is the doorway to peace.",
+        "Release the need for approval and you release yourself from a prison you built with borrowed bricks."
+      ]
+    },
+    {
+      id: 3, title: "Don't Make\nAssumptions", shortTitle: "Clarity", symbol: "△",
+      reflections: [
+        "The courage to ask questions and express what you truly want dissolves misunderstanding in an instant.",
+        "Assumptions are the termites of relationships — invisible until the structure collapses.",
+        "We make assumptions because we are afraid to ask. But asking is the beginning of clarity.",
+        "Find the courage to ask, and the courage to receive the answer, whatever it may be.",
+        "The mind fills silence with stories. Learn to sit in not-knowing rather than fabricating certainty.",
+        "Clear communication transforms every relationship. Say what you mean; mean what you say.",
+        "When you stop assuming, you stop creating needless suffering from imagined scenarios.",
+        "The path of the warrior is to question the stories the mind tells before believing them.",
+        "Replace assumption with curiosity, and watch how the world reveals itself differently.",
+        "Every drama in your life began with an assumption. Every resolution began with a question."
+      ]
+    },
+    {
+      id: 4, title: "Always Do\nYour Best", shortTitle: "Practice", symbol: "○",
+      reflections: [
+        "Your best will change from moment to moment — in health and sickness, waking and resting. Honor each version.",
+        "Doing your best is not about perfection. It is about showing up fully in this moment, as you are.",
+        "Action is what makes the difference. The first three agreements come alive only through practice.",
+        "When you always do your best, you learn to accept yourself without judgment or regret.",
+        "Your best today may be different from your best yesterday. Both are enough.",
+        "Do your best because you love it, not because you expect a reward. That is the path of freedom.",
+        "The master tries more times than the beginner has even attempted. Mastery is born of persistence.",
+        "If you do your best always, there is no way you can judge yourself, and without judgment, there is no suffering.",
+        "Under any circumstance, simply do your best, and you will avoid self-judgment and regret.",
+        "Ritual and practice transform knowledge into wisdom. Do not just know the agreements — live them."
+      ]
+    }
+  ];
+
+  const quadrantColors = [
+    { bg: "rgba(196,132,40,0.18)", border: "#C48428", text: "#3D2B0A", accent: "#C48428" },
+    { bg: "rgba(107,125,160,0.15)", border: "#6B7DA0", text: "#1A2540", accent: "#6B7DA0" },
+    { bg: "rgba(107,125,160,0.15)", border: "#6B7DA0", text: "#1A2540", accent: "#6B7DA0" },
+    { bg: "rgba(196,132,40,0.18)", border: "#C48428", text: "#3D2B0A", accent: "#C48428" },
+  ];
+
+  function AgaveSVG(props) {
+    return h("svg", { viewBox: "0 0 120 140", style: props.style, fill: "none" },
+      h("path", { d: "M60 130 C60 130 55 90 40 60 C30 40 15 25 20 20 C25 15 40 35 50 55 C55 65 58 80 60 95", stroke: "currentColor", strokeWidth: "2.5", fill: "currentColor", fillOpacity: "0.15" }),
+      h("path", { d: "M60 130 C60 130 65 90 80 60 C90 40 105 25 100 20 C95 15 80 35 70 55 C65 65 62 80 60 95", stroke: "currentColor", strokeWidth: "2.5", fill: "currentColor", fillOpacity: "0.15" }),
+      h("path", { d: "M60 120 C60 120 48 85 30 65 C20 53 8 48 12 42 C16 36 28 48 40 62 C50 74 56 90 58 105", stroke: "currentColor", strokeWidth: "2", fill: "currentColor", fillOpacity: "0.1" }),
+      h("path", { d: "M60 120 C60 120 72 85 90 65 C100 53 112 48 108 42 C104 36 92 48 80 62 C70 74 64 90 62 105", stroke: "currentColor", strokeWidth: "2", fill: "currentColor", fillOpacity: "0.1" }),
+      h("path", { d: "M60 110 C60 110 56 80 60 50 C62 35 60 15 60 10", stroke: "currentColor", strokeWidth: "2", fill: "none" }),
+      h("circle", { cx: 60, cy: 8, r: 4, fill: "currentColor", fillOpacity: "0.3", stroke: "currentColor", strokeWidth: "1.5" })
+    );
+  }
+
+  function FlowerAccent(props) {
+    return h("svg", { viewBox: "0 0 40 40", style: props.style, fill: "none" },
+      h("path", { d: "M20 5 C22 12 28 14 35 14 C28 16 22 22 20 30 C18 22 12 16 5 14 C12 14 18 12 20 5Z", fill: "currentColor", fillOpacity: "0.2", stroke: "currentColor", strokeWidth: "1" })
+    );
+  }
+
+  function MayanSun() {
+    const rays = [];
+    for (let i = 0; i < 16; i++) {
+      const angle = (i * 22.5) * Math.PI / 180;
+      const isLong = i % 2 === 0;
+      const outerR = isLong ? 48 : 42;
+      const innerR = isLong ? 38 : 36;
+      const cos = Math.cos(angle), sin = Math.sin(angle);
+      const cosL = Math.cos(angle - 0.15), sinL = Math.sin(angle - 0.15);
+      const cosR = Math.cos(angle + 0.15), sinR = Math.sin(angle + 0.15);
+      rays.push(h("polygon", { key: "ray-" + i,
+        points: (50+cosL*innerR)+","+(50+sinL*innerR)+" "+(50+cos*outerR)+","+(50+sin*outerR)+" "+(50+cosR*innerR)+","+(50+sinR*innerR),
+        fill: "rgba(255,230,170,0.5)", stroke: "rgba(255,240,200,0.35)", strokeWidth: "0.4"
+      }));
+    }
+    const dots = [];
+    for (let i = 0; i < 12; i++) {
+      const angle = (i * 30) * Math.PI / 180;
+      dots.push(h("circle", { key: "dot-" + i, cx: 50 + Math.cos(angle) * 35, cy: 50 + Math.sin(angle) * 35, r: "1.2", fill: "rgba(255,240,200,0.4)" }));
+    }
+    const steps = [];
+    for (let i = 0; i < 8; i++) {
+      const angle = (i * 45) * Math.PI / 180;
+      const x = 50 + Math.cos(angle) * 23, y = 50 + Math.sin(angle) * 23;
+      steps.push(h("rect", { key: "step-" + i, x: x - 2, y: y - 2, width: 4, height: 4, fill: "none", stroke: "rgba(255,240,200,0.3)", strokeWidth: "0.6", transform: "rotate(" + (i * 45) + ", " + x + ", " + y + ")" }));
+    }
+    return h("svg", { viewBox: "0 0 100 100", width: 58, height: 58 },
+      ...rays, 
+      h("circle", { cx: 50, cy: 50, r: 36, fill: "none", stroke: "rgba(255,240,200,0.35)", strokeWidth: "1.2" }),
+      h("circle", { cx: 50, cy: 50, r: 34, fill: "none", stroke: "rgba(255,240,200,0.2)", strokeWidth: "0.5" }),
+      ...dots,
+      h("circle", { cx: 50, cy: 50, r: 28, fill: "none", stroke: "rgba(255,240,200,0.4)", strokeWidth: "1.5" }),
+      h("circle", { cx: 50, cy: 50, r: 26, fill: "none", stroke: "rgba(255,240,200,0.2)", strokeWidth: "0.5", strokeDasharray: "3 2" }),
+      h("circle", { cx: 50, cy: 50, r: 20, fill: "rgba(160,90,10,0.4)", stroke: "rgba(255,240,200,0.4)", strokeWidth: "1" }),
+      ...steps,
+      h("circle", { cx: 50, cy: 50, r: 14, fill: "rgba(196,132,40,0.6)", stroke: "rgba(255,240,200,0.5)", strokeWidth: "1" }),
+      h("ellipse", { cx: 44.5, cy: 47, rx: 3.5, ry: 2.8, fill: "none", stroke: "rgba(255,240,200,0.55)", strokeWidth: "1" }),
+      h("ellipse", { cx: 55.5, cy: 47, rx: 3.5, ry: 2.8, fill: "none", stroke: "rgba(255,240,200,0.55)", strokeWidth: "1" }),
+      h("circle", { cx: 44.5, cy: 47, r: 1.2, fill: "rgba(255,240,200,0.5)" }),
+      h("circle", { cx: 55.5, cy: 47, r: 1.2, fill: "rgba(255,240,200,0.5)" }),
+      h("path", { d: "M41 43.5 Q44.5 41 48 43.5", fill: "none", stroke: "rgba(255,240,200,0.4)", strokeWidth: "0.8" }),
+      h("path", { d: "M52 43.5 Q55.5 41 59 43.5", fill: "none", stroke: "rgba(255,240,200,0.4)", strokeWidth: "0.8" }),
+      h("path", { d: "M48.5 49 L50 52 L51.5 49", fill: "none", stroke: "rgba(255,240,200,0.4)", strokeWidth: "0.8" }),
+      h("path", { d: "M45 55 C46 56.5 48 57 50 57 C52 57 54 56.5 55 55", fill: "none", stroke: "rgba(255,240,200,0.45)", strokeWidth: "0.9" }),
+      h("path", { d: "M46.5 55.5 L47.5 57", fill: "none", stroke: "rgba(255,240,200,0.3)", strokeWidth: "0.5" }),
+      h("path", { d: "M53.5 55.5 L52.5 57", fill: "none", stroke: "rgba(255,240,200,0.3)", strokeWidth: "0.5" }),
+      h("path", { d: "M48 40 L50 38 L52 40", fill: "none", stroke: "rgba(255,240,200,0.35)", strokeWidth: "0.7" }),
+      h("circle", { cx: 50, cy: 39.5, r: 0.8, fill: "rgba(255,240,200,0.3)" })
+    );
+  }
+
+  function App() {
+    const [activeQuadrant, setActiveQuadrant] = useState(null);
+    const [currentReflection, setCurrentReflection] = useState("");
+    const [fadeIn, setFadeIn] = useState(false);
+    const [usedIndices, setUsedIndices] = useState({0:[], 1:[], 2:[], 3:[]});
+    const [appLoaded, setAppLoaded] = useState(false);
+
+    useEffect(() => { setTimeout(() => setAppLoaded(true), 100); }, []);
+
+    const getRandomReflection = useCallback((idx) => {
+      const refs = AGREEMENTS[idx].reflections;
+      let available = [];
+      for (let i = 0; i < refs.length; i++) {
+        if (!usedIndices[idx].includes(i)) available.push(i);
+      }
+      if (available.length === 0) {
+        available = Array.from({length: refs.length}, (_, i) => i);
+        setUsedIndices(prev => ({...prev, [idx]: []}));
+      }
+      const randomIdx = available[Math.floor(Math.random() * available.length)];
+      setUsedIndices(prev => ({...prev, [idx]: [...prev[idx], randomIdx]}));
+      return refs[randomIdx];
+    }, [usedIndices]);
+
+    const handleQuadrantTap = (index) => {
+      if (activeQuadrant === index) {
+        setFadeIn(false);
+        setTimeout(() => { setActiveQuadrant(null); setCurrentReflection(""); }, 300);
+        return;
+      }
+      setFadeIn(false);
+      setTimeout(() => {
+        const reflection = getRandomReflection(index);
+        setActiveQuadrant(index);
+        setCurrentReflection(reflection);
+        setTimeout(() => setFadeIn(true), 50);
+      }, activeQuadrant !== null ? 300 : 10);
+    };
+
+    return h("div", { className: "safe-frame", style: {
+      width: "100%", height: "100%",
+      background: "linear-gradient(180deg, #8B9A4B 0%, #7A8940 100%)",
+      position: "relative", overflow: "hidden",
+      fontFamily: "'Cormorant Garamond', Georgia, serif",
+    }},
+      // Background radial
+      h("div", { style: {
+        position: "absolute", inset: 0,
+        background: "radial-gradient(ellipse at 50% 50%, rgba(139,154,75,0.6) 0%, rgba(107,122,59,0.8) 100%)",
+      }}),
+
+      // Red border
+      h("div", { style: {
+        position: "absolute", inset: 0,
+        border: "6px solid #B8321A",
+        zIndex: 50, pointerEvents: "none",
+        boxShadow: "inset 0 0 20px rgba(184,50,26,0.15)",
+      }}),
+
+      // Vertical divider
+      h("div", { style: {
+        position: "absolute", left: "50%", top: 0, bottom: 0, width: 38,
+        transform: "translateX(-50%)", zIndex: 10, pointerEvents: "none",
+        background: "linear-gradient(180deg, rgba(139,154,75,0.9) 0%, rgba(120,138,60,0.95) 30%, rgba(139,154,75,0.9) 50%, rgba(120,138,60,0.95) 70%, rgba(139,154,75,0.9) 100%)",
+      }},
+        h("svg", { viewBox: "0 0 38 844", style: { position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.25 }},
+          h("path", { d: "M19 0 C19 100 24 150 19 250 C14 350 24 400 19 500 C14 600 24 700 19 844", stroke: "rgba(255,255,255,0.5)", strokeWidth: "1", fill: "none" }),
+          h("path", { d: "M19 80 C24 75 30 78 28 85 C26 92 21 88 19 80", fill: "rgba(255,255,255,0.3)" }),
+          h("path", { d: "M19 200 C14 195 8 198 10 205 C12 212 17 208 19 200", fill: "rgba(255,255,255,0.3)" }),
+          h("path", { d: "M19 350 C24 345 30 348 28 355 C26 362 21 358 19 350", fill: "rgba(255,255,255,0.3)" }),
+          h("path", { d: "M19 500 C14 495 8 498 10 505 C12 512 17 508 19 500", fill: "rgba(255,255,255,0.3)" }),
+          h("path", { d: "M19 650 C24 645 30 648 28 655 C26 662 21 658 19 650", fill: "rgba(255,255,255,0.3)" }),
+          h("path", { d: "M19 780 C14 775 8 778 10 785 C12 792 17 788 19 780", fill: "rgba(255,255,255,0.3)" })
+        )
+      ),
+
+      // Horizontal divider
+      h("div", { style: {
+        position: "absolute", top: "50%", left: 0, right: 0, height: 38,
+        transform: "translateY(-50%)", zIndex: 10, pointerEvents: "none",
+        background: "linear-gradient(90deg, rgba(139,154,75,0.9) 0%, rgba(120,138,60,0.95) 30%, rgba(139,154,75,0.9) 50%, rgba(120,138,60,0.95) 70%, rgba(139,154,75,0.9) 100%)",
+      }},
+        h("svg", { viewBox: "0 0 390 38", style: { position: "absolute", inset: 0, width: "100%", height: "100%", opacity: 0.25 }},
+          h("path", { d: "M0 19 C100 19 150 14 250 19 C350 24 380 19 390 19", stroke: "rgba(255,255,255,0.5)", strokeWidth: "1", fill: "none" })
+        )
+      ),
+
+      // Center Mayan Sun
+      h("div", { style: {
+        position: "absolute", top: "50%", left: "50%",
+        transform: "translate(-50%, -50%)", zIndex: 20, pointerEvents: "none",
+      }},
+        h("div", { style: {
+          width: 68, height: 68, borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(196,132,40,0.95) 0%, rgba(150,90,15,0.9) 100%)",
+          border: "2.5px solid rgba(255,220,150,0.5)",
+          display: "flex", alignItems: "center", justifyContent: "center",
+          boxShadow: "0 4px 24px rgba(0,0,0,0.25), inset 0 1px 4px rgba(255,255,255,0.2), 0 0 12px rgba(196,132,40,0.3)",
+        }},
+          h(MayanSun)
+        )
+      ),
+
+      // Four quadrants
+      AGREEMENTS.map((agreement, index) => {
+        const isTop = index < 2;
+        const isLeft = index % 2 === 0;
+        const colors = quadrantColors[index];
+        const isActive = activeQuadrant === index;
+
+        const agavePosition = {};
+        if (isTop && isLeft) Object.assign(agavePosition, { bottom: 10, right: 10, width: 70 });
+        if (isTop && !isLeft) Object.assign(agavePosition, { bottom: 10, left: 10, width: 70, transform: "scaleX(-1)" });
+        if (!isTop && isLeft) Object.assign(agavePosition, { top: 10, right: 10, width: 70, transform: "scaleY(-1)" });
+        if (!isTop && !isLeft) Object.assign(agavePosition, { top: 10, left: 10, width: 70, transform: "scale(-1,-1)" });
+
+        const flowerPos = {};
+        if (isTop && isLeft) Object.assign(flowerPos, { top: 20, left: 20 });
+        if (isTop && !isLeft) Object.assign(flowerPos, { top: 20, right: 20 });
+        if (!isTop && isLeft) Object.assign(flowerPos, { bottom: 20, left: 20 });
+        if (!isTop && !isLeft) Object.assign(flowerPos, { bottom: 20, right: 20 });
+
+        const bgGradient = index % 3 === 0
+          ? "linear-gradient(135deg, rgba(200,140,30,0.35) 0%, rgba(180,120,20,0.2) 100%)"
+          : "linear-gradient(135deg, rgba(120,140,180,0.3) 0%, rgba(100,120,160,0.2) 100%)";
+        const radialColor = index % 3 === 0 ? "rgba(212,146,42,0.5)" : "rgba(140,160,200,0.3)";
+
+        return h("button", {
+          key: agreement.id,
+          className: "quadrant-btn" + (isActive ? " active" : ""),
+          onClick: () => handleQuadrantTap(index),
+          style: {
+            top: isTop ? 0 : "50%", left: isLeft ? 0 : "50%",
+            width: "50%", height: "50%",
+            background: colors.bg, padding: 0,
+            display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center",
+            zIndex: isActive ? 5 : 1,
+            opacity: appLoaded ? 1 : 0,
+            transform: appLoaded ? "scale(1)" : "scale(0.95)",
+            transition: "all 0.8s cubic-bezier(0.23, 1, 0.32, 1) " + (index * 0.15) + "s",
+          }
+        },
+          // Inner texture
+          h("div", { style: {
+            position: "absolute", inset: isActive ? 4 : 8, borderRadius: 6,
+            background: "radial-gradient(ellipse at " + (isLeft ? "30%" : "70%") + " " + (isTop ? "40%" : "60%") + ", " + radialColor + " 0%, transparent 70%), " + bgGradient,
+            border: "1.5px solid " + colors.border + "33",
+            transition: "inset 0.5s ease",
+          }}),
+
+          // Agave
+          h("div", { style: Object.assign({ position: "absolute", color: colors.accent, opacity: isActive ? 0.12 : 0.2, transition: "opacity 0.5s ease" }, agavePosition) },
+            h(AgaveSVG, { style: {} })
+          ),
+
+          // Flower
+          h(FlowerAccent, { style: Object.assign({ position: "absolute", width: 20, height: 20, color: colors.accent, opacity: 0.25 }, flowerPos) }),
+
+          // Content
+          !isActive
+            ? h("div", { style: { position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", gap: 8, padding: "0 16px" }},
+                h("span", { style: {
+                  fontSize: 28, color: colors.accent, opacity: 0.5, lineHeight: 1,
+                  animation: "breathe 5s ease-in-out infinite",
+                  animationDelay: (index * 1.2) + "s",
+                }}, agreement.symbol),
+                h("span", { style: {
+                  fontFamily: "'Cinzel', Georgia, serif", fontSize: 17, fontWeight: 600,
+                  color: colors.text, textAlign: "center", lineHeight: 1.4,
+                  letterSpacing: "0.04em", whiteSpace: "pre-line",
+                  textShadow: "0 1px 2px rgba(255,255,255,0.15)",
+                }}, agreement.title),
+                h("span", { className: "tap-hint", style: { color: colors.text }}, "tap to reflect")
+              )
+            : h("div", { className: "reflection-overlay", style: {
+                position: "relative", zIndex: 2, display: "flex", flexDirection: "column",
+                alignItems: "center", gap: 12, padding: "12px 20px", maxWidth: "100%",
+                opacity: fadeIn ? 1 : 0,
+                transform: fadeIn ? "translateY(0)" : "translateY(12px)",
+                transition: "all 0.5s cubic-bezier(0.23, 1, 0.32, 1)",
+              }},
+                h("span", { style: {
+                  fontFamily: "'Cinzel', Georgia, serif", fontSize: 10, fontWeight: 600,
+                  color: colors.accent, letterSpacing: "0.15em", textTransform: "uppercase", opacity: 0.7,
+                }}, agreement.shortTitle),
+                h("div", { style: { width: 24, height: 1, background: "linear-gradient(90deg, transparent, " + colors.accent + "66, transparent)" }}),
+                h("p", { style: {
+                  fontFamily: "'Cormorant Garamond', Georgia, serif", fontSize: 15, fontWeight: 400,
+                  fontStyle: "italic", color: colors.text, textAlign: "center",
+                  lineHeight: 1.55, letterSpacing: "0.01em", maxWidth: 160,
+                }}, "\u201C" + currentReflection + "\u201D"),
+                h("span", { className: "tap-hint", style: { color: colors.text, marginTop: 2 }}, "tap again")
+              )
+        );
+      }),
+
+      // Bottom branding
+      h("div", { style: {
+        position: "absolute", bottom: 16, left: "50%", transform: "translateX(-50%)",
+        zIndex: 30, pointerEvents: "none", textAlign: "center",
+      }},
+        h("span", { style: {
+          fontFamily: "'Cinzel', Georgia, serif", fontSize: 7,
+          letterSpacing: "0.2em", color: "rgba(255,255,255,0.25)", textTransform: "uppercase",
+        }}, "Toltec Wisdom")
+      )
+    );
+  }
+
+  ReactDOM.createRoot(document.getElementById("root")).render(h(App));
+  </script>
+</body>
+</html>
